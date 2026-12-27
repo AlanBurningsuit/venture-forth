@@ -1,0 +1,26 @@
+# Local credentials and machine settings
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# Local game data and play sessions
+/game/
+/game_refs/
+/override/
+/save/
+/saves/
+/campaigns/
+/runs/
+/traces/
+*.gam
+*.sav
+*.dmp
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
