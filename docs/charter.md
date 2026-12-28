@@ -36,7 +36,11 @@ Check what the player can notice, inspect, attempt, revise and learn from the re
 
 Text alone must support spatial awareness as the scene changes. Keep the overview compact, let the player control detail and allow precise targeting of arbitrary visible points wherever the game permits it. Greater precision can compensate for a lossy description. Keep hidden facts hidden and leave tactical predictions to the player.
 
-Images can add atmosphere, refine a judgement or confirm a target. If images disappear, tell the player and continue in text. If a reference becomes ambiguous, ask the player to choose again.
+Suppose the only clue to a puzzle is lettering painted on the floor. A text-only player may miss the puzzle entirely. They must still be able to point to any tile the game lets them select. Revisit this limit if clues in artwork alone routinely block progress.
+
+Leave image requests to the player. Suggesting an image at that particular floor could give away its significance. Don’t write descriptions for individual puzzles or run a vision model behind the scenes.
+
+Images can add atmosphere, refine a judgement or confirm a target. Starting without images needs no warning. If images become unavailable during play, tell the player and continue in text. If a reference becomes ambiguous, ask the player to choose again.
 
 **Proposed test.** Put a wounded mage near a narrow gap as enemies approach. Try the same starting conditions with images available, absent and withdrawn during play.
 
@@ -56,6 +60,28 @@ From the first trials, let a developer follow three streams live on a shared clo
 
 For example, a spell request might be followed by a casting input and then a dialogue screen. Without further evidence, whether the spell fired remains unknown. Distinguish when a message was observed from when the underlying event occurred.
 
+## 5. Give the player time to reconsider
+
+Keep real time with pause. Pause for deliberation wherever the game allows it. Let the player choose how long to run the game and configure BG2EE’s auto-pause. The requested duration is an upper bound. Return control sooner on auto-pause, when the game requires a choice or when an order needs attention as described below.
+
+Every return of control ends the request to advance time. If the game pauses three seconds into a ten-second request, the player might inspect the scene, change orders or ask for another seven seconds. Wait for a fresh request before unpausing.
+
+When dialogue offers only **Continue**, advance through it, preserve the full exchange and stop at the next choice. Choosing a reply gives no permission to unpause. If the game resumes on its own, pause for deliberation as soon as it allows.
+
+Preserve observable events even when they don’t need a separate turn. Consider what a human could discover across the party at that moment, with the current feedback settings. The camera needn’t limit inspection. Check for missed chances to intervene before adding further automatic stops. Even the timing of a pause can give away a hidden fact.
+
+## 6. Respect the orders the player gave
+
+While time runs, a human can keep watching. An agent waiting for a result needs a chance to intervene. Return control when an independent order finishes, fails or stalls for a sustained period. Report what the player could observe. A brief obstruction can look like an abandoned move.
+
+Count orders as the player gave them. Sending six companions to one spot together calls for one arrival pause. If the player separately orders a spell, a move and an attack, pause when the cast finishes even if the move and attack are still under way. A single swing doesn’t finish an ongoing attack.
+
+Let the player combine inputs a human could give without advancing game time. Offer any queue BG2EE provides under the same limits. Leave pending orders to the game when control returns. Never automatically cancel or retry them. Only the game may queue inputs for later.
+
+For example, moving beside a switch gives no permission to use it. Suppose the player clicks twice while paused and sees only one response when play resumes. Report that response. A further click needs a fresh order.
+
 ## Still open
 
-Game integration, architecture, tools and the scope of the first playable version are undecided. Keep the player interface usable with different models. Two useful challenges are how to convey clues embedded in artwork and when a movement estimate would reveal more than a player could know. Test competing approaches against concrete choices before committing to one.
+How long should a character stand still before movement counts as stalled? What if only the engine knows an order has ended? Test whether the timing of an interruption or a movement estimate could reveal more than a player could know.
+
+Game integration, architecture, tools and the scope of the first playable version are undecided. Keep the player interface usable with different models. Test competing approaches against concrete choices before committing to one.
